@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chaohu.campusparttime.mapper.JobMapper">
+
+    <select id="selectByPage" resultType="com.chaohu.campusparttime.entity.Job">
+        SELECT * FROM job
+        <where>
+            status = 'active'
+            <if test="category != null and category != ''">
+                AND jianzhifenlei = #{category}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                jianzhimingcheng LIKE CONCAT('%', #{keyword}, '%')
+                OR zhize LIKE CONCAT('%', #{keyword}, '%')
+                OR jianzhidizhi LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+        </where>
+        ORDER BY faburiqi DESC
+        LIMIT #{offset}, #{size}
+    </select>
+<!--    <select id="getRecommendJobs" resultType="com.chaohu.campusparttime.entity.Job">-->
+<!--        SELECT j.*, c.qiyemingcheng-->
+<!--        FROM job j-->
+<!--        LEFT JOIN company c ON j.qiyezhanghao = c.qiyezhanghao-->
+<!--        WHERE j.status = 'active'-->
+<!--        AND j.faburiqi >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)-->
+<!--        <if test="xueli != null and xueli != ''">-->
+<!--            AND (-->
+<!--            j.xueliyaoqiu IS NULL-->
+<!--            OR j.xueliyaoqiu = ''-->
+<!--            OR (-->
+<!--            CASE j.xueliyaoqiu-->
+<!--            WHEN '无要求' THEN 0-->
+<!--            WHEN '高中' THEN 1-->
+<!--            WHEN '大专' THEN 2-->
+<!--            WHEN '本科' THEN 3-->
+<!--            WHEN '硕士' THEN 4-->
+<!--            WHEN '博士' THEN 5-->
+<!--            ELSE 0-->
+<!--            END &lt;=-->
+<!--            CASE #{xueli}-->
+<!--            WHEN '无要求' THEN 0-->
+<!--            WHEN '高中' THEN 1-->
+<!--            WHEN '大专' THEN 2-->
+<!--            WHEN '本科' THEN 3-->
+<!--            WHEN '硕士' THEN 4-->
+<!--            WHEN '博士' THEN 5-->
+<!--            ELSE 0-->
+<!--            END-->
+<!--            )-->
+<!--            )-->
+<!--        </if>-->
+<!--        ORDER BY j.faburiqi DESC, j.addtime DESC-->
+<!--        LIMIT 10-->
+<!--    </select>-->
+
+</mapper>
